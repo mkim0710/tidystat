@@ -35,6 +35,11 @@
             <Item>ObsidianFiles</Item>
             <Item>ObsidianLinks</Item>
             <Item>.claude\worktrees</Item>
+                    <Item>*.symlink.*</Item>
+            <Item>*- SymbolicLink*</Item>
+            <Item>\MHjson</Item>
+            <Item>\MHxml</Item>
+            <Item>*\chrome --disable-background-timer-throttling --disable-renderer-backgrounding.bat</Item>
         </Exclude>
         <SizeMin Unit="None">0</SizeMin>
         <SizeMax Unit="None">0</SizeMax>
@@ -93,7 +98,7 @@
     <GridViewType>Action</GridViewType>
     <Batch>
         <ProgressDialog Minimized="true" AutoClose="true"/>
-        <ErrorDialog>Show</ErrorDialog>
+        <ErrorDialog>Hide</ErrorDialog>
         <PostSyncAction>None</PostSyncAction>
     </Batch>
 </FreeFileSync>
