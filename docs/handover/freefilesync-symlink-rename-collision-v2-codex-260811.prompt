@@ -1,0 +1,109 @@
+---
+Model: GPT-5
+Timestamp: 2026-08-11 01:58 Asia/Seoul
+Source: Codex Desktop
+Prompt: "[🆕🤝🏽🐙;handover;trackprogress;whoami;saveexample;commit] Proceed with the instructions in ~/GitHub/MHprompts/MHprompts4agents/MHprompts4agents-handover.prompt."
+Step: 02
+Version: v2
+Dependencies:
+  - D:\\D_Repositories\\github_tidystat\\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch
+  - D:\\D_Repositories\\github_tidystat\\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui
+  - D:\\D_Repositories\\github_tidystat\\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real
+  - D:\\D_Repositories\\MHShell\\MHPowerShell-Windows-Management\\Reconstruct-Symlinks.ps1
+Produces:
+  - D:\\D_Repositories\\github_tidystat\\docs\\handover\\freefilesync-symlink-rename-collision-v2-codex-260811.prompt
+  - D:\\D_Repositories\\MHlogs\\examples\\codex\\freefilesync-symlink-rename-collision-handover-v2-codex-260811.jsonl
+Previous: D:\\D_Repositories\\MHprompts\\docs\\handover\\freefilesync-symlink-rename-collision-v1-gemini-260810.prompt
+History:
+  - D:\\D_Repositories\\MHprompts\\docs\\handover\\freefilesync-symlink-rename-collision-v1-gemini-260810.prompt
+Changes: Records the Codex follow-up validation and the two committed PowerShell profile-load fixes.
+---
+
+# FreeFileSync Symlink Rename Collision — Codex Handover
+
+## Scope and initiating instruction
+
+This handover covers the `github_tidystat` FreeFileSync configuration chain that synchronizes `D:\\D_Repositories\\MHShell` with `D:\\OneDrive\\MHShell`, including its RealTimeSync trigger and the local NTFS symbolic-link reconstruction dependency. No MHShell source file was changed in this session.
+
+The initiating file is [D:\\D_Repositories\\MHprompts\\docs\\handover\\freefilesync-symlink-rename-collision-v1-gemini-260810.prompt](D:\\D_Repositories\\MHprompts\\docs\\handover\\freefilesync-symlink-rename-collision-v1-gemini-260810.prompt). It records a FreeFileSync `MoveFileEx` collision while replacing the Chrome launcher symbolic link with a temporary plain file, and the prior mitigation: hide background error dialogs, exclude symlinks, and reconstruct local links after synchronization.
+
+Core directive from that file:
+
+> “FreeFileSync threw a blocking error dialog during a routine two-way backup run” when replacing `chrome --disable-background-timer-throttling --disable-renderer-backgrounding.bat`.
+
+## What is done
+
+1. Confirmed the active job is central, not an `MHShell`-root batch file:
+   - Batch: `D:\\D_Repositories\\github_tidystat\\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch`
+   - GUI: `D:\\D_Repositories\\github_tidystat\\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui`
+   - Daemon: `D:\\D_Repositories\\github_tidystat\\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real`
+   - Startup shortcut: `%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real@RealTimeSync.exe.lnk`
+2. Verified the batch and GUI configurations each retain exactly one exclusion for `*\\chrome --disable-background-timer-throttling --disable-renderer-backgrounding.bat`, and each contains the `D:\\D_Repositories\\MHShell` ↔ `D:\\OneDrive\\MHShell` pair.
+3. Verified the launcher is an NTFS symbolic link to `chrome --disable-background-timer-throttling --disable-renderer-backgrounding -co.bat`, and `D:\\D_Repositories\\MHShell\\MHPowerShell-Windows-Management\\Reconstruct-Symlinks.ps1` contains one matching reconstruction entry.
+4. Fixed two proven profile-load reliability defects:
+   - Commit `e6399d8bebd2217e19ca27ab7ebd3037bd7108a4`: added `-NoProfile` to the batch post-sync PowerShell invocation.
+   - Commit `7ab6f92e6608e8d005809bc4c5190a956ae7705f`: added the same `-NoProfile` flag to the paired GUI post-sync invocation.
+5. Verified the current batch and GUI match in `Compare`, `Synchronize`, `Filter`, `FolderPairs`, `Errors`, and `PostSyncCommand` XML nodes. Both now use:
+
+   ```text
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\\D_Repositories\\MHShell\\MHPowerShell-Windows-Management\\Reconstruct-Symlinks.ps1"
+   ```
+
+6. Confirmed all 22 RealTimeSync-monitored directories exist. The Startup shortcut targets `C:\\Program Files\\FreeFileSync\\RealTimeSync.exe` with a quoted `%MH_GITHUB%\\github_tidystat\\...ffs_real` argument. RealTimeSync PID `51632` was live and referenced the same `.ffs_real`; the C-drive mapped and D-drive batch/real files had matching SHA-256 hashes.
+
+## Attempts and rationale
+
+- A live synchronization was not triggered because it would mutate synchronized data. XML parsing, exact configuration linkage, live daemon metadata, path/hash checks, and source-link inspection provided non-mutating verification.
+- The earlier assumption that the absent `D:\\D_Repositories\\MHShell\\D_Repositories_MHShell-BatchRun.ffs_batch` governed this sync was corrected after the user supplied the active central `github_tidystat` files.
+- The handover's historical list of eight batch configurations remains a historical record; three named historical files are currently absent. The central job above is the current relevant operational configuration.
+
+## What remains
+
+No further FreeFileSync configuration edit is pending from this session.
+
+`github_tidystat` `master` is locally clean but four commits ahead of upstream (`7ab6f92e`, `e6399d8b`, `41f298f9`, and `1d86dc3f`; behind `0`). Publication was not requested or attempted. A future agent must perform the full verified-publication workflow before pushing; do not treat the unpushed state as a configuration defect or trigger a live synchronization merely to re-test it.
+
+The last professional review found no additional proven critical configuration flaw, but no `✅ SATURATED` verdict was issued because `Test-MHRepoHealth.ps1` classifies an ahead repository as not clean.
+
+## Executed verification evidence
+
+The following checks were executed in this session:
+
+```powershell
+# Exit 0; batch, GUI, and daemon XML parsed; batch/GUI parity was True for
+# Compare, Synchronize, Filter, FolderPairs, Errors, and PostSyncCommand.
+# Both Chrome-exclusion counts and both MHShell-pair counts were 1.
+git -C 'D:\\D_Repositories\\github_tidystat' status --porcelain=v1
+git -C 'D:\\D_Repositories\\github_tidystat' diff --cached --name-status
+git -C 'D:\\D_Repositories\\github_tidystat' rev-list --left-right --count '@{upstream}...HEAD'
+
+# Exit 0; 22 monitored directories existed, Startup target existed, PID 51632
+# used the expected .ffs_real, active/repository real and batch hashes matched,
+# and the launcher/reconstruction mapping matched once.
+Get-CimInstance Win32_Process -Filter "Name='RealTimeSync.exe'"
+
+# Exit 0 after each committed fix; target GUI fleet recheck allowed editing.
+python 'D:\\D_Repositories\\MHShell\\scripts\\tools\\check_fleet_file.py' 'D:\\D_Repositories\\github_tidystat\\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui'
+
+# Exit 1 by design of the health policy: master ahead=4, behind=0; staged,
+# unstaged, untracked, conflicted, orphan_stashes, and repository locks were 0.
+& 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe' -NoProfile -File 'D:\\D_Repositories\\MHprompts\\scripts\\Test-MHRepoHealth.ps1' 'D:\\D_Repositories\\github_tidystat' --local
+```
+
+## Session archive
+
+- Codex thread ID: `019feae4-f737-70a2-8476-dbd9011285de`
+- Source log: `C:\\Users\\mkim0\\.codex\\sessions\\2026\\08\\10\\rollout-2026-08-10T17-58-21-019feae4-f737-70a2-8476-dbd9011285de.jsonl`
+- Archive: `D:\\D_Repositories\\MHlogs\\examples\\codex\\freefilesync-symlink-rename-collision-handover-v2-codex-260811.jsonl`
+- Archive verification: the copied JSONL is readable, has a first and last line, is 1,339,036 bytes, and has SHA-256 `43C5B1192BBA83E26216300925B7637DAA0263D58F6D985783882C484E8A96DC`.
+- The archive is a point-in-time snapshot: the source was locked by the active Codex process during same-time hashing and had grown to 1,351,122 bytes by the follow-up inspection.
+
+## Cumulative Progress Table
+
+| Round | Model | Session ID / Title | Step / Task | Status | Finding / Contribution |
+|---|---|---|---|---|---|
+| 1 | Gemini 3.6 Flash / Gemini 3.1 Pro | `cedad72d` | Diagnose FreeFileSync rename collision | ✅ Done | Identified NTFS symbolic-link replacement collision and hardened batch exclusions/error behavior. |
+| 2 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | Validate active central job | ✅ Done | Established that `github_tidystat` owns the active batch, GUI, daemon, and Startup configuration. |
+| 3 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | Batch post-sync reliability | ✅ Done | Added `-NoProfile` to the batch reconstruction command in `e6399d8b`. |
+| 4 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | GUI post-sync reliability | ✅ Done | Added `-NoProfile` to the matching GUI reconstruction command in `7ab6f92e`. |
+| 5 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | Final configuration review | ✅ Done | No additional configuration flaw proven; repository-health verdict remains blocked only by four unpushed commits. |
