@@ -61,7 +61,7 @@ Core directive from that file:
 
 No further FreeFileSync configuration edit is pending from this session.
 
-`github_tidystat` `master` is locally clean but four commits ahead of upstream (`7ab6f92e`, `e6399d8b`, `41f298f9`, and `1d86dc3f`; behind `0`). Publication was not requested or attempted. A future agent must perform the full verified-publication workflow before pushing; do not treat the unpushed state as a configuration defect or trigger a live synchronization merely to re-test it.
+At the last configuration-health check, `github_tidystat` `master` was clean with four unpushed configuration commits (`7ab6f92e`, `e6399d8b`, `41f298f9`, and `1d86dc3f`) and `behind=0`. This handover is also locally committed, so a future publication pass must query the then-current ahead count before reviewing the complete outgoing range. Publication was not requested or attempted. Do not treat unpushed commits as a configuration defect or trigger a live synchronization merely to re-test it.
 
 The last professional review found no additional proven critical configuration flaw, but no `✅ SATURATED` verdict was issued because `Test-MHRepoHealth.ps1` classifies an ahead repository as not clean.
 
