@@ -92,7 +92,7 @@
         </Pair>
     </FolderPairs>
     <Errors Ignore="true" Retry="0" Delay="5"/>
-    <PostSyncCommand Condition="Completion">powershell.exe -ExecutionPolicy Bypass -File "D:\D_Repositories\MHShell\MHPowerShell-Windows-Management\Reconstruct-Symlinks.ps1"</PostSyncCommand>
+    <PostSyncCommand Condition="Completion">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "D:\D_Repositories\MHShell\MHPowerShell-Windows-Management\Reconstruct-Symlinks.ps1"</PostSyncCommand>
     <LogFolder/>
     <EmailNotification Condition="Always"/>
     <GridViewType>Action</GridViewType>
