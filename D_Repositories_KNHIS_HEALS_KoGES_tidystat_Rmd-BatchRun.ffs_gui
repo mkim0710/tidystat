@@ -53,6 +53,18 @@
         <Pair>
             <Left>D:\D_Repositories\MHdotfiles</Left>
             <Right>D:\OneDrive\MHdotfiles</Right>
+            <Filter>
+                <Include>
+                    <Item>*</Item>
+                </Include>
+                <Exclude>
+                    <Item>\.codex-task-temp\</Item>
+                    <Item>\nosync\</Item>
+                </Exclude>
+                <SizeMin Unit="None">0</SizeMin>
+                <SizeMax Unit="None">0</SizeMax>
+                <TimeSpan Type="None">0</TimeSpan>
+            </Filter>
         </Pair>
         <Pair>
             <Left>D:\D_Repositories\Rproject_KNHIS.CohortGJ0910</Left>
@@ -73,14 +85,52 @@
         <Pair>
             <Left>D:\D_Repositories\Rproject-MHdaily</Left>
             <Right>D:\OneDrive\[][Rproject]\Rproject-MHdaily</Right>
+            <Filter>
+                <Include>
+                    <Item>*</Item>
+                </Include>
+                <Exclude>
+                    <Item>\00MHdaily\Rproject-MHdaily-template.Rmd</Item>
+                </Exclude>
+                <SizeMin Unit="None">0</SizeMin>
+                <SizeMax Unit="None">0</SizeMax>
+                <TimeSpan Type="None">0</TimeSpan>
+            </Filter>
         </Pair>
         <Pair>
             <Left>D:\D_Repositories\Rproject_KoGES2020AS8840</Left>
             <Right>D:\OneDrive\[][Rproject]\Rproject_KoGES2020AS8840</Right>
+            <Filter>
+                <Include>
+                    <Item>*</Item>
+                </Include>
+                <Exclude>
+                    <Item>\00MHdaily\Rproject-MHdaily-template.Rmd</Item>
+                    <Item>\AICSV_KoGES2020AS8840\n8874x1305.sample.03.rds.xz</Item>
+                </Exclude>
+                <SizeMin Unit="None">0</SizeMin>
+                <SizeMax Unit="None">0</SizeMax>
+                <TimeSpan Type="None">0</TimeSpan>
+            </Filter>
         </Pair>
         <Pair>
             <Left>D:\D_Repositories\Rproject_KoGES_AA10030</Left>
             <Right>D:\OneDrive\[][Rproject]\Rproject_KoGES_AA10030</Right>
+            <Filter>
+                <Include>
+                    <Item>*</Item>
+                </Include>
+                <Exclude>
+                    <Item>\+FileNames+Abbreviations+Acronyms+.md</Item>
+                    <Item>\.obsidian\command-palette.json</Item>
+                    <Item>\.obsidian\hotkeys.json</Item>
+                    <Item>\.obsidian\templates.json</Item>
+                    <Item>\00MHdaily\Rproject-MHdaily-template.Rmd</Item>
+                </Exclude>
+                <SizeMin Unit="None">0</SizeMin>
+                <SizeMax Unit="None">0</SizeMax>
+                <TimeSpan Type="None">0</TimeSpan>
+            </Filter>
         </Pair>
         <Pair>
             <Left>D:\D_Repositories\Rproject_Rmd</Left>
