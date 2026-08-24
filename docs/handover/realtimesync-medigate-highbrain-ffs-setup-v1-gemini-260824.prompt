@@ -85,6 +85,11 @@ Changes: Adds -MediGate.Net- and -HighBrain.Net- repository folder pairs, then c
    - Runtime diagnostics showed that repeated empty runs during this review were triggered by real operating-system notifications such as `MHShell\.git\fsmonitor--daemon\cookies\...` and a concurrently updated `MHdotfiles\docs\handover\sync-everything-config-v1-gemini-260824.prompt`; FreeFileSync filters do not filter RealTimeSync notifications.
    - A temporary wrapper correctly skipped an isolated `.git` probe, but RealTimeSync exposes only the first path in a burst. An ignored `.git` event could therefore mask a simultaneous working-tree event. Codex removed the wrapper and restored the direct FreeFileSync command before committing; no temporary wrapper or diagnostic log remains.
 
+8. **Corrected a Process-Visibility False Negative and Removed Duplicate Workers**:
+   - Non-elevated Codex sandbox process queries returned no `RealTimeSync` rows even though the user-context launcher PID `53824` and worker PID `114300` were running. An owner-context `Win32_Process` census proved that the first launch at 21:46:21 Asia/Seoul had succeeded.
+   - Two additional workers, PIDs `28000` and `74128`, had been launched while diagnosing that false negative. Codex attempted `CloseMainWindow()` for five seconds, then terminated only those two task-created duplicates after neither exposed a closable window. The intended launcher/worker pair `53824 -> 114300` remained running, and the two in-flight FreeFileSync processes exited normally.
+   - Final owner-context verification found exactly one `RealTimeSync.exe` launcher and one `RealTimeSync_x64.exe` worker using the central `.ffs_real`. The worker was responsive; no duplicate worker or FreeFileSync batch process remained.
+
 ## Attempts and Rationales
 
 - Static `[xml]` parsing proved only well-formed XML and missed the invalid `Hide` enum token. The decisive application-level check was executing the exact `.ffs_batch`, which failed with exit code `4` before the token repair and returned `0` after the repair.
@@ -94,7 +99,7 @@ Changes: Adds -MediGate.Net- and -HighBrain.Net- repository folder pairs, then c
 
 ## Resolution (Completed)
 
-- The central batch now parses in FreeFileSync 14.3, the batch and GUI share identical common configuration nodes, all 13 folder pairs map to 26 existing RealTimeSync endpoints, the live notification chain has completed successfully, and the proven fixes are preserved in `566ee82d644d6113e319a695e482dc26e9c4cc54`.
+- The central batch now parses in FreeFileSync 14.3, the batch and GUI share identical common configuration nodes, all 13 folder pairs map to 26 existing RealTimeSync endpoints, the live notification chain has completed successfully, and the proven configuration fixes are preserved in `566ee82d644d6113e319a695e482dc26e9c4cc54`. Final owner-context verification retained exactly the normal launcher/worker pair `53824 -> 114300` and removed the two task-created duplicate workers.
 
 ## What Remains
 
@@ -122,7 +127,9 @@ Test-Path -LiteralPath "D:\OneDrive\10WORK\-HighBrain.Net-" # True
 
 # 3. Active Daemon Verification (Exit Code: 0)
 Get-Process | Where-Object { $_.ProcessName -match 'FreeFileSync|RealTimeSync' }
-# Result: RealTimeSync_x64 active (PID 146980), responding True.
+# Historical result: RealTimeSync_x64 PID 146980 was responsive but stale; this did not prove current-configuration loading.
+# Final owner-context result: RealTimeSync.exe PID 53824 -> RealTimeSync_x64.exe PID 114300,
+# central .ffs_real command line, worker responsive, and no duplicate worker or active FreeFileSync batch.
 
 # 4. Path-Scoped Git Commit (Exit Code: 0)
 git -C "D:\D_Repositories\github_tidystat" commit -m "feat(sync): add -MediGate.Net- and -HighBrain.Net- pairs to RealTimeSync batch and real configs" -- D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real
@@ -155,6 +162,6 @@ git -C "D:\D_Repositories\github_tidystat" commit -m "feat(sync): add -MediGate.
 | 5 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | Final configuration review | ✅ Done | No additional configuration flaw proven; verified active daemon and paths. |
 | 6 | Gemini 3.7 Flash | `9169fc9f` | Add MediGate and HighBrain to RealTimeSync | ✅ Done | Added `-MediGate.Net-` and `-HighBrain.Net-` folder pairs to `.ffs_batch`, `.ffs_gui`, and `.ffs_real` under `github_tidystat` (commit `656cd750`). Reloaded `RealTimeSync_x64`. |
 | 7 | Gemini 3.7 Flash | `9169fc9f` | Handover and Transcript Archival | ✅ Done | Documented full provenance, saved transcript snapshot (`fc9f65911`), and generated durable handover records. |
-| 8 | GPT-5.6 / Codex Desktop | current task | Runtime execution review | 🔴 Critical flaws fixed | Proved stale PID `146980` had not loaded the HighBrain watch and proved `<ErrorDialog>Hide</ErrorDialog>` made FreeFileSync exit `4`. |
+| 8 | GPT-5.6 / Codex Desktop | current task | Runtime execution review | 🔴 Critical flaws fixed | Proved stale PID `146980` had not loaded the HighBrain watch, proved `<ErrorDialog>Hide</ErrorDialog>` made FreeFileSync exit `4`, corrected a sandbox process-visibility false negative, and retained exactly launcher/worker pair `53824 -> 114300`. |
 | 9 | GPT-5.6 / Codex Desktop | current task | Collision and access-error repair | ✅ Done | Added four pair-local filters, resolved one content-identical timestamp conflict, and preserved all user files and symbolic links. |
 | 10 | GPT-5.6 / Codex Desktop | current task | Controlled and notification verification | ✅ Done | Exact batch and notification-triggered runs both completed successfully with exit code `0` and zero issue lines; committed the two configuration files as `566ee82d644d6113e319a695e482dc26e9c4cc54`. |
