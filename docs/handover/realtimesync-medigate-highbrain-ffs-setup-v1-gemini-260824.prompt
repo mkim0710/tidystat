@@ -21,6 +21,9 @@ Changes: Adds -MediGate.Net- and -HighBrain.Net- repository folder pairs, then c
 
 # RealTimeSync & FreeFileSync Startup Sync for MediGate & HighBrain — Gemini Handover
 
+> [!NOTE]
+> **Superseded / Continued by:** [`freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt`](file:///D:/D_Repositories/github_tidystat/docs/handover/freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt)
+
 ## Definitions
 
 - **FreeFileSync** — the installed file-comparison and synchronization application at `C:\Program Files\FreeFileSync\FreeFileSync.exe`; in this task it executes `D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch` across 13 folder pairs.

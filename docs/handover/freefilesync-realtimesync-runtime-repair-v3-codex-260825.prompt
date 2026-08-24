@@ -1,0 +1,127 @@
+---
+Model: GPT-5.6
+Timestamp: 2026-08-25 Asia/Seoul
+Source: Codex Desktop
+Prompt: "[🆕🤝🏽🐙;handover;trackprogress;whoami;saveexample;commit] Proceed with the instructions in ~/GitHub/MHprompts/MHprompts4agents/MHprompts4agents-handover.prompt."
+Step: 05
+Version: v3
+GoalStatus: In Progress / Pending Verification
+Dependencies:
+  - D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch
+  - D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui
+  - D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real
+  - D:\D_Repositories\MHprompts\docs\errors\freefilesync-realtimesync-process-visibility-and-stale-config-v1-codex-260824.md
+Produces:
+  - D:\D_Repositories\github_tidystat\docs\handover\freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt
+  - D:\D_Repositories\MHlogs\examples\codex\freefilesync-realtimesync-runtime-repair-v3-codex-260825.jsonl
+Previous: D:\D_Repositories\github_tidystat\docs\handover\realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.prompt
+History:
+  - D:\D_Repositories\MHprompts\docs\handover\freefilesync-symlink-rename-collision-v1-gemini-260810.prompt
+  - D:\D_Repositories\github_tidystat\docs\handover\freefilesync-symlink-rename-collision-v2-codex-260811.prompt
+  - D:\D_Repositories\github_tidystat\docs\handover\realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.prompt
+Changes: Preserves the execution-proven FreeFileSync repair, corrected RealTimeSync process evidence, and the clean bounded PDC result while keeping the overarching goal pending for a later independent two-round verification session.
+---
+
+# FreeFileSync and RealTimeSync Runtime Repair — Codex Handover
+
+## Definitions
+
+- **Central job** — the three `D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_*` files under `D:\D_Repositories\github_tidystat`; it contains 13 folder pairs and is the only configuration covered by this handover.
+- **FreeFileSync (FFS)** — `C:\Program Files\FreeFileSync\FreeFileSync.exe`, which executes the central `.ffs_batch` synchronization job.
+- **RealTimeSync (RTS)** — the launcher `RealTimeSync.exe` and persistent worker `RealTimeSync_x64.exe`; they watch all 26 endpoints from the central `.ffs_real` file and invoke FFS after 10 seconds of inactivity.
+- **Professional double-check (PDC)** — the user's bounded review-and-fix directive requiring execution evidence, correction of only proven logical or structural errors, and a path-scoped commit when a fix is made.
+- **Pair-local filter** — an exclusion placed only on the affected left/right folder pair, rather than on all 13 pairs; for example, the eight R-project symbolic-link exclusions apply only to the `tidystat` pair.
+- **Goal saturation** — completion under the handover workflow's strict clean-round rule. Because this session proved critical flaws and made major fixes, the overarching goal remains `In Progress / Pending Verification` until a separate later session completes at least two clean review rounds.
+
+## Initiating Prompts and Goals
+
+1. **Tracked initiating handover:** `D:\D_Repositories\github_tidystat\docs\handover\freefilesync-symlink-rename-collision-v2-codex-260811.prompt`.
+   - Digest: validate the active central FFS/RTS configuration for the MHShell symbolic-link collision, execute the described work rather than merely proofreading it, and preserve any necessary fixes with explicit-path commits.
+   - Core excerpt:
+
+     > “FreeFileSync threw a blocking error dialog during a routine two-way backup run”
+     > while replacing `chrome --disable-background-timer-throttling --disable-renderer-backgrounding.bat`.
+
+2. **First PDC:** `[✔️✔️;pdc] Pro, thoroughly double-check for logical or structural flaws. Fix and commit (path-scope) only proven errors. Label critical flaws 🔴️; if NO new critical flaw found NOR new major fix made, declare ✅ SATURATED.`
+   - Goal: challenge the documented configuration and actual runtime, repair only demonstrated defects, and commit only the exact affected paths.
+
+3. **Runtime questions:** `did the free file sync run well?` and ``RealTimeSync_x64` PID `146980` is currently running and responsive with the updated central configuration. -> why isn't this working?`
+   - Goal: determine whether a responsive process actually loaded the updated watch configuration and whether the batch completed without hidden failures.
+
+4. **Repair directive:** `fix`
+   - Goal: correct the proven stale-daemon, invalid batch-token, collision, and access-error conditions without deleting user files or symbolic links.
+
+5. **Second PDC:** `[✔️✔️;pdc] Pro, thoroughly double-check for logical or structural flaws. Fix and commit (path-scope) only proven errors. Label critical flaws 🔴️; if NO new critical flaw found NOR new major fix made, declare ✅ SATURATED.`
+   - Goal: independently recheck the repaired result and declare bounded PDC saturation only if no new critical flaw or major fix is found.
+
+6. **Current handover directive:** `[🆕🤝🏽🐙;handover;trackprogress;whoami;saveexample;commit] Proceed with the instructions in ~/GitHub/MHprompts/MHprompts4agents/MHprompts4agents-handover.prompt.`
+   - Goal: stop implementation, save a point-in-time Codex transcript, preserve the complete state in a successor handover, and create only path-scoped local commits.
+
+## Previous Handover Lineage
+
+- Immediate predecessor: `D:\D_Repositories\github_tidystat\docs\handover\realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.prompt`.
+- Earlier Codex collision handover: `D:\D_Repositories\github_tidystat\docs\handover\freefilesync-symlink-rename-collision-v2-codex-260811.prompt`.
+- Original Gemini collision handover: `D:\D_Repositories\MHprompts\docs\handover\freefilesync-symlink-rename-collision-v1-gemini-260810.prompt`.
+
+## What Was Proven and Fixed
+
+1. **🔴 Stale RealTimeSync configuration was mistaken for a healthy reload.** PID `146980` started at 20:05:30 Asia/Seoul, before the `.ffs_real` HighBrain edit at 20:09:17. Responsiveness proved only process liveness, not that the worker had loaded the updated 26-endpoint configuration. The stale worker was stopped gracefully first and forcibly only after it remained alive for five seconds; the current central `.ffs_real` was then loaded.
+
+2. **🔴 The central batch contained an invalid FreeFileSync 14.3 token.** Exact execution returned exit code `4` because `<ErrorDialog>Hide</ErrorDialog>` is invalid. Commit `566ee82d644d6113e319a695e482dc26e9c4cc54` changed it to `<ErrorDialog>Cancel</ErrorDialog>`, after which the exact batch returned exit code `0`.
+
+3. **Pair-local exclusions removed proven access and symbolic-link errors.** The batch and GUI received matching filters for `MHdotfiles\.codex-task-temp`, `MHdotfiles\nosync`, and eight exact R-project symbolic-link collision paths. This removed 10 `ERROR_ACCESS_DENIED` directory errors and 16 `MoveFileEx`/`CreateSymbolicLink` `ERROR_ALREADY_EXISTS` errors while preserving all existing files and links.
+
+4. **A metadata-only MHShell conflict was resolved without content replacement.** Both copies of `MHcmd-winget\MHcmd-winget-WorkPC-Shared\winget install -e --id alexx2000.DoubleCommander.bat` were 55 bytes and had SHA-256 `F5FC90BC62AA609DE718D8BC3F8DE69D5A0409064F6E8CA3252CC4C1C742D792`. Only the OneDrive timestamp was aligned to the Git-clean repository copy; the content hash remained unchanged.
+
+5. **The final production process state was corrected and documented.** A sandbox-limited query falsely reported no RTS process and led to two diagnostic duplicates. Owner-context inspection proved the intended launcher PID `53824` and worker PID `114300` had started successfully at 21:46:21 Asia/Seoul. The two task-created duplicate workers, PIDs `28000` and `74128`, were stopped after a graceful-first attempt. Commit `b9687a4ec68468be86f4fa5ca1f7d4225391e60b` records the corrected evidence.
+
+6. **The incident recovery guide was preserved.** `D:\D_Repositories\MHprompts\docs\errors\freefilesync-realtimesync-process-visibility-and-stale-config-v1-codex-260824.md` was committed initially as `69c301979a9acce256c5f143203889f943e0c462` and corrected for the process-visibility trap as `68187766d3ca5d72aaa6407047b50a71a13c584d`.
+
+## Verification Evidence
+
+- The repaired batch and GUI each contain 13 folder pairs and 26 non-null endpoints. The `.ffs_real` file contains 26 unique watched endpoints; normalized batch, GUI, and watch endpoint sets are equal.
+- Both FFS configurations contain four matching pair-local filter blocks, use `Symlinks=Direct`, and the batch uses `ErrorDialog=Cancel`. RTS uses a 10-second delay and invokes the exact central `.ffs_batch` path.
+- `C:\Users\mkim0\AppData\Roaming\FreeFileSync\Logs\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun 2026-08-24 211542.187.html` records the controlled batch completing successfully with exit code `0` and no issue markers.
+- `C:\Users\mkim0\AppData\Roaming\FreeFileSync\Logs\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun 2026-08-24 211730.352.html` records a real RTS notification run completing successfully with no issue markers.
+- Later no-op runs continued approximately every 13 seconds. The `2026-08-24 225430.909.html` log records `Completed successfully` and `Nothing to synchronize` after the final repair.
+- Final owner-context state at 2026-08-24 23:21:21 Asia/Seoul was exactly `RealTimeSync.exe` PID `53824` -> `RealTimeSync_x64.exe` PID `114300`, both responsive and using the central `.ffs_real`; no duplicate RTS worker or active FFS batch remained.
+
+## Second PDC Result and Rejected Alternatives
+
+- The second PDC initially suspected `.ffs_db` database traffic. That hypothesis was retracted after FreeFileSync 14.3 source inspection showed `.ffs_db`, `.ffs_lock`, and `.ffs_tmp` are ignored internally.
+- A temporary diagnostic RTS pair captured seven repeated `Create` events at `D:\D_Repositories\MHShell\.git\fsmonitor--daemon\cookies\90260-*`. This proved the repeated no-op scans were triggered by Git filesystem-monitor cookie notifications, not `.ffs_db`.
+- No safe configuration-only trigger filter was retained. RTS supplies only the first `%change_path%` in a burst, so a wrapper that discards an ignored `.git` path could mask a simultaneous real working-tree change. The direct FFS command is therefore deliberate.
+- Temporary diagnostic files lived only under the Codex visualization workspace. Temporary diagnostic launcher PID `67224`, worker PID `148404`, and reviewer-owned hung PowerShell PID `141344` were stopped using graceful-first handling. Production PIDs `53824` and `114300` were not touched.
+- No repository path changed during the second PDC and no corrective commit was made. The bounded second-PDC scope reached `✅ SATURATED`: no new critical flaw and no new major fix was found.
+
+## What Remains
+
+- **Overarching goal status: `In Progress / Pending Verification`.** This Codex thread is a fix-bearing session because it proved two critical flaws and made major configuration repairs. A separate later session must perform at least two clean review rounds before the overarching FreeFileSync/RealTimeSync goal may be marked completed under the strict handover protocol.
+- The later reviewer must verify the current three central configuration blobs, run or inspect a fresh successful FFS execution, confirm exactly one RTS launcher/worker pair using the central `.ffs_real`, and ensure no new critical flaw or major correction is required in either clean round.
+- Do not add a trigger-filter wrapper merely to suppress `.git\fsmonitor--daemon\cookies` notifications unless a new design proves that simultaneous non-ignored changes cannot be masked.
+- Publication is not part of this handover. Preserve all local commits and use the repository's verified fast-forward publication workflow only in a separately authorized or otherwise eligible publication task.
+
+## Repository and Fleet State at Handover
+
+- Mandatory fleet inspection of the predecessor path found local MAGB760M `master` at `b9687a4ec6`, last-touch commit `b9687a4ec68`, blob `4168ad2a8343`, and a clean target. Mac Mini, NUC14-185H, LIVAi7-8700, B2566-113, and MacBook Pro reported the repository/path as not found; NUC15 and LG Gram17 were unreachable by SSH; LG Gram15 had a stale repository-omitting snapshot. No device reported competing same-path work or divergent target history, so the lineage update was safe.
+- Before this handover commit, `github_tidystat` `master` was clean and ahead of `origin/master` by 11 commits, with zero staged, unstaged, untracked, conflicted, stash, sentinel, lock, or probe-error findings.
+- Before the transcript commit, `MHlogs` contained unrelated modified paths and unrelated untracked paths. The archive commit must include only `examples\codex\freefilesync-realtimesync-runtime-repair-v3-codex-260825.jsonl`; all unrelated state must remain untouched.
+
+## Session Archive
+
+- Codex session ID: `01a03384-6aac-78e3-a8db-c19230be179a`.
+- Live source log: `C:\Users\mkim0\.codex\sessions\2026\08\24\rollout-2026-08-24T20-25-11-01a03384-6aac-78e3-a8db-c19230be179a.jsonl`.
+- Point-in-time archive: `D:\D_Repositories\MHlogs\examples\codex\freefilesync-realtimesync-runtime-repair-v3-codex-260825.jsonl`.
+- The archive is a snapshot taken during this handover routine; later messages appended to the live JSONL are not included.
+
+## Cumulative Progress Table
+
+| Round | Model | Session ID / Title | Step / Task | Status | Finding / Contribution |
+|---|---|---|---|---|---|
+| 1 | Gemini 3.6 Flash / Gemini 3.1 Pro | `cedad72d` / collision diagnosis | Diagnose symbolic-link rename collision | ✅ Done | Identified the NTFS symbolic-link replacement collision and introduced the original exclusion/error-handling approach. |
+| 2 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | Validate the active central job | ✅ Done | Established `github_tidystat` as owner of the active batch, GUI, RTS, and Startup configuration; added `-NoProfile` to both post-sync commands. |
+| 3 | Gemini 3.7 Flash | `9169fc9f-697a-4445-9535-19ad5dae51de` | Add MediGate and HighBrain pairs | ✅ Done | Added both repository/OneDrive pairs and reloaded RTS, preserved in `656cd750`. |
+| 4 | GPT-5.6 / Codex Desktop | `01a03384-6aac-78e3-a8db-c19230be179a` | Execution-based runtime repair | 🔴 Critical flaws fixed | Proved stale PID `146980` and invalid `ErrorDialog=Hide`; repaired the daemon/configuration, pair-local collision filters, and metadata-only conflict in `566ee82d`. |
+| 5 | GPT-5.6 / Codex Desktop | `01a03384-6aac-78e3-a8db-c19230be179a` | Owner-context process verification | ✅ Done | Corrected the sandbox visibility false negative, removed only task-created duplicates, retained production pair `53824 -> 114300`, and documented the result in `b9687a4e`. |
+| 6 | GPT-5.6 / Codex Desktop | `01a03384-6aac-78e3-a8db-c19230be179a` | Second bounded PDC | ✅ Done | Captured Git fsmonitor cookie notifications, rejected an unsafe trigger wrapper, found no new critical flaw or major fix, and reached bounded `✅ SATURATED`. |
+| 7 | Separate later reviewer | New session required | Two clean post-fix review rounds | ⏳ Pending | Reverify configuration, fresh FFS success, and singleton RTS state twice without finding a critical flaw or making a major fix before completing the overarching goal. |
