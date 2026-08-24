@@ -21,6 +21,10 @@ Changes: Records the Codex follow-up validation and the two committed PowerShell
 
 # FreeFileSync Symlink Rename Collision — Codex Handover
 
+> [!NOTE]
+> **Superseded / Continued by:** [`realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.prompt`](file:///D:/D_Repositories/github_tidystat/docs/handover/realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.prompt)
+
+
 ## Scope and initiating instruction
 
 This handover covers the `github_tidystat` FreeFileSync configuration chain that synchronizes `D:\\D_Repositories\\MHShell` with `D:\\OneDrive\\MHShell`, including its RealTimeSync trigger and the local NTFS symbolic-link reconstruction dependency. No MHShell source file was changed in this session.

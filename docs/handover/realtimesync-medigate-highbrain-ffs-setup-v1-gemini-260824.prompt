@@ -1,0 +1,121 @@
+---
+Model: Gemini 3.7 Flash
+Timestamp: 2026-08-24 20:13 Asia/Seoul
+Source: Antigravity CLI / IDE
+Prompt: "[🆕🤝🏽🐙;handover;trackprogress;whoami;saveexample;commit] Proceed with the instructions in ~/GitHub/MHprompts/MHprompts4agents/MHprompts4agents-handover.prompt."
+Step: 03
+Version: v1
+Dependencies:
+  - D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch
+  - D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui
+  - D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real
+Produces:
+  - D:\D_Repositories\github_tidystat\docs\handover\realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.prompt
+  - D:\D_Repositories\MHlogs\examples\gemini\realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.jsonl
+Previous: D:\D_Repositories\github_tidystat\docs\handover\freefilesync-symlink-rename-collision-v2-codex-260811.prompt
+History:
+  - D:\D_Repositories\MHprompts\docs\handover\freefilesync-symlink-rename-collision-v1-gemini-260810.prompt
+  - D:\D_Repositories\github_tidystat\docs\handover\freefilesync-symlink-rename-collision-v2-codex-260811.prompt
+Changes: Adds -MediGate.Net- and -HighBrain.Net- repository folder pairs to the central FreeFileSync batch, GUI, and RealTimeSync startup configuration.
+---
+
+# RealTimeSync & FreeFileSync Startup Sync for MediGate & HighBrain — Gemini Handover
+
+## Initiating Prompts & Overarching Goals
+
+1. **Initial Inquiry**:
+   > "Is D:\D_Repositories\-MediGate.Net- sync'ed to OneDrive?"
+   - Core Objective: Determine whether `D:\D_Repositories\-MediGate.Net-` is directly or indirectly synced to OneDrive.
+
+2. **Setup Request for MediGate**:
+   > "can you add the pair to the realtimesync on the startup like other D_Repositories? we need the similar setup, like excluding .git."
+   - Core Objective: Configure real-time background sync between `D:\D_Repositories\-MediGate.Net-` and `D:\OneDrive\10WORK\-MediGate.Net-` using FreeFileSync/RealTimeSync on startup, excluding `.git/`.
+
+3. **Setup Request for HighBrain**:
+   > "let's also add D:\D_Repositories\-HighBrain.Net- likewise to the ffs_real"
+   - Core Objective: Extend the configuration to include `D:\D_Repositories\-HighBrain.Net-` <-> `D:\OneDrive\10WORK\-HighBrain.Net-`.
+
+4. **Verification & Saturation Directive**:
+   > "[✔️✔️;fdc] Flash, thoroughly double-check for logical or structural flaws. Fix and commit (path-scope) only proven errors. Label critical flaws 🔴️; if NO new critical flaw found NOR new major fix made, declare ✅ SATURATED."
+   - Core Objective: Double-check XML schemas, path existence, directory parity, exclusions, and active background daemon status.
+
+5. **Previous Handover Reference**:
+   - [freefilesync-symlink-rename-collision-v2-codex-260811.prompt](D:\D_Repositories\github_tidystat\docs\handover\freefilesync-symlink-rename-collision-v2-codex-260811.prompt)
+
+## What Is Done
+
+1. **Investigated OneDrive & FreeFileSync Setup**:
+   - Probed OneDrive root at `D:\OneDrive` and confirmed `D:\D_Repositories\-MediGate.Net-` is not directly monitored by OneDrive.
+   - Identified the central FreeFileSync job chain in `D:\D_Repositories\github_tidystat` triggered by the Windows Startup shortcut `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real@RealTimeSync.exe.lnk`.
+
+2. **Added `-MediGate.Net-` and `-HighBrain.Net-` Folder Pairs**:
+   - **`D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch`**:
+     - Added `<Pair>` for `D:\D_Repositories\-MediGate.Net-` <-> `D:\OneDrive\10WORK\-MediGate.Net-`.
+     - Added `<Pair>` for `D:\D_Repositories\-HighBrain.Net-` <-> `D:\OneDrive\10WORK\-HighBrain.Net-`.
+     - Inherits standard global exclusions (`\.git\`, `\$Recycle.Bin\`, `\System Volume Information\`, `*\thumbs.db`, etc.).
+   - **`D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui`**:
+     - Added the identical folder pairs for complete interactive GUI parity.
+   - **`D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real`**:
+     - Added all 4 endpoints (`D:\D_Repositories\-MediGate.Net-`, `D:\OneDrive\10WORK\-MediGate.Net-`, `D:\D_Repositories\-HighBrain.Net-`, `D:\OneDrive\10WORK\-HighBrain.Net-`) under `<Directories>`.
+
+3. **Reloaded RealTimeSync Daemon**:
+   - Stopped prior instance and launched `RealTimeSync.exe` pointing to `D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real`.
+   - Verified active background process (`RealTimeSync_x64`, PID `146980`) is running and responding.
+
+4. **Committed Configuration Files**:
+   - Committed the three configuration files in `D:\D_Repositories\github_tidystat` with path-scoped commit `656cd750`.
+
+## Attempts and Rationales
+
+- Discovered that FreeFileSync 14.3 XML parser strictly checks XML tags and elements; ensured all `<Batch>` and `<FolderPairs>` structures match existing validated configurations without format warnings.
+- Verified that the global `<Exclude>` list includes `<Item>\.git\</Item>`, ensuring Git metadata is safely excluded from OneDrive sync across all pairs.
+- Verified that all 26 Left and Right directory endpoints exist on the local filesystem and map 1:1 to the `<Directories>` watch list in `.ffs_real`.
+
+## What Remains
+
+- No further configuration or code modification is pending.
+- Repository `github_tidystat` contains local commits ahead of remote (publication was not requested and remains human-gated/fleet-synced).
+
+## Executed Verification Evidence
+
+The following verification commands were executed during this session:
+
+```powershell
+# 1. XML Schema and Directory Cross-Check (Exit Code: 0)
+[xml]$b = Get-Content 'D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch' -Raw
+[xml]$g = Get-Content 'D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui' -Raw
+[xml]$r = Get-Content 'D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real' -Raw
+
+# 2. Path Verification (Exit Code: 0)
+Test-Path -LiteralPath "D:\D_Repositories\-MediGate.Net-" # True
+Test-Path -LiteralPath "D:\OneDrive\10WORK\-MediGate.Net-" # True
+Test-Path -LiteralPath "D:\D_Repositories\-HighBrain.Net-" # True
+Test-Path -LiteralPath "D:\OneDrive\10WORK\-HighBrain.Net-" # True
+
+# 3. Active Daemon Verification (Exit Code: 0)
+Get-Process | Where-Object { $_.ProcessName -match 'FreeFileSync|RealTimeSync' }
+# Result: RealTimeSync_x64 active (PID 146980), responding True.
+
+# 4. Path-Scoped Git Commit (Exit Code: 0)
+git -C "D:\D_Repositories\github_tidystat" commit -m "feat(sync): add -MediGate.Net- and -HighBrain.Net- pairs to RealTimeSync batch and real configs" -- D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real
+# Result: [master 656cd750] 3 files changed, 22 insertions(+), 2 deletions(-)
+```
+
+## Session Archive
+
+- Conversation ID: `9169fc9f-697a-4445-9535-19ad5dae51de`
+- Source Log: `C:\Users\mkim0\.gemini\antigravity\brain\9169fc9f-697a-4445-9535-19ad5dae51de\.system_generated\logs\transcript.jsonl`
+- Archive Destination: `D:\D_Repositories\MHlogs\examples\gemini\realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.jsonl`
+- Archive Commit: `fc9f65911` in `D:\D_Repositories\MHlogs`
+
+## Cumulative Progress Table
+
+| Round | Model | Session ID / Title | Step / Task | Status | Finding / Contribution |
+|---|---|---|---|---|---|
+| 1 | Gemini 3.6 Flash / Gemini 3.1 Pro | `cedad72d` | Diagnose FreeFileSync rename collision | ✅ Done | Identified NTFS symbolic-link replacement collision and hardened batch exclusions/error behavior. |
+| 2 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | Validate active central job | ✅ Done | Established that `github_tidystat` owns the active batch, GUI, daemon, and Startup configuration. |
+| 3 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | Batch post-sync reliability | ✅ Done | Added `-NoProfile` to the batch reconstruction command in `e6399d8b`. |
+| 4 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | GUI post-sync reliability | ✅ Done | Added `-NoProfile` to the matching GUI reconstruction command in `7ab6f92e`. |
+| 5 | GPT-5 / Codex Desktop | `019feae4-f737-70a2-8476-dbd9011285de` | Final configuration review | ✅ Done | No additional configuration flaw proven; verified active daemon and paths. |
+| 6 | Gemini 3.7 Flash | `9169fc9f` | Add MediGate and HighBrain to RealTimeSync | ✅ Done | Added `-MediGate.Net-` and `-HighBrain.Net-` folder pairs to `.ffs_batch`, `.ffs_gui`, and `.ffs_real` under `github_tidystat` (commit `656cd750`). Reloaded `RealTimeSync_x64`. |
+| 7 | Gemini 3.7 Flash | `9169fc9f` | Handover and Transcript Archival | ✅ Done | Documented full provenance, saved transcript snapshot (`fc9f65911`), and generated durable handover records. |
