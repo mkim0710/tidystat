@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <FreeFileSync XmlType="GUI" XmlFormat="23">
     <Notes>PostSyncCommand runs Reconstruct-Symlinks.ps1 to recreate NTFS symlinks that cannot survive OneDrive sync. Script location: D:\D_Repositories\MHShell\MHPowerShell-Windows-Management\Reconstruct-Symlinks.ps1. Edit the $Symlinks array in that script to add/remove symlink definitions.</Notes>
     <Compare>
@@ -89,6 +89,14 @@
         <Pair>
             <Left>D:\D_Repositories\github_tidystat</Left>
             <Right>D:\OneDrive\[][Rproject]\github_tidystat</Right>
+        </Pair>
+        <Pair>
+            <Left>D:\D_Repositories\-MediGate.Net-</Left>
+            <Right>D:\OneDrive\10WORK\-MediGate.Net-</Right>
+        </Pair>
+        <Pair>
+            <Left>D:\D_Repositories\-HighBrain.Net-</Left>
+            <Right>D:\OneDrive\10WORK\-HighBrain.Net-</Right>
         </Pair>
     </FolderPairs>
     <Errors Ignore="true" Retry="0" Delay="5"/>

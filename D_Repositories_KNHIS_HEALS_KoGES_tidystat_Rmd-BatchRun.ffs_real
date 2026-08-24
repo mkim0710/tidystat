@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FreeFileSync XmlType="REAL" XmlFormat="2">
     <Directories>
+        <Item>D:\D_Repositories\-HighBrain.Net-</Item>
+        <Item>D:\D_Repositories\-MediGate.Net-</Item>
         <Item>D:\D_Repositories\github_tidystat</Item>
         <Item>D:\D_Repositories\MHdotfiles</Item>
         <Item>D:\D_Repositories\MHShell</Item>
@@ -12,6 +14,8 @@
         <Item>D:\D_Repositories\Rproject_KoGES_AA10030</Item>
         <Item>D:\D_Repositories\Rproject_NoDependency</Item>
         <Item>D:\D_Repositories\Rproject_Rmd</Item>
+        <Item>D:\OneDrive\10WORK\-HighBrain.Net-</Item>
+        <Item>D:\OneDrive\10WORK\-MediGate.Net-</Item>
         <Item>D:\OneDrive\MHdotfiles</Item>
         <Item>D:\OneDrive\MHShell</Item>
         <Item>D:\OneDrive\[][Rproject]\github_tidystat</Item>
