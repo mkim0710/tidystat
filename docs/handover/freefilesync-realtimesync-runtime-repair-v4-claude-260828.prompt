@@ -1,0 +1,138 @@
+---
+Model: Claude Opus 5 / Claude Sonnet 5
+Timestamp: 2026-08-28 Asia/Seoul
+Source: Claude Code CLI
+Prompt: "D:/D_Repositories/github_tidystat/docs/handover/freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt" (pasted path), then "[✔️✔️;odc] Opus, thoroughly double-check for logical or structural flaws. Fix and commit (path-scope) only proven errors...", then "[🆕🤝🏽🐙;handover;trackprogress;whoami;saveexample;commit] Proceed with the instructions in ~/GitHub/MHprompts/MHprompts4agents/MHprompts4agents-handover.prompt."
+Step: 09
+Version: v4
+GoalStatus: In Progress / Pending Verification
+Dependencies:
+  - D:\D_Repositories\github_tidystat\docs\handover\freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt
+  - D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_batch
+  - D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_gui
+  - D:\D_Repositories\github_tidystat\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_real
+Produces:
+  - D:\D_Repositories\github_tidystat\docs\handover\freefilesync-realtimesync-runtime-repair-v4-claude-260828.prompt
+Previous: D:\D_Repositories\github_tidystat\docs\handover\freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt
+History:
+  - D:\D_Repositories\MHprompts\docs\handover\freefilesync-symlink-rename-collision-v1-gemini-260810.prompt
+  - D:\D_Repositories\github_tidystat\docs\handover\freefilesync-symlink-rename-collision-v2-codex-260811.prompt
+  - D:\D_Repositories\github_tidystat\docs\handover\realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.prompt
+  - D:\D_Repositories\github_tidystat\docs\handover\freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt
+Changes: Performed two independent fresh-eyes review rounds of the v3 runtime claims (config structure, process identity, run logs, referenced commits), found and fixed one proven documentation error (misattributed pair-local symlink filter location) in a third pass, then reports residual fresh-eyes rounds still required before overarching-goal completion.
+---
+
+# FreeFileSync and RealTimeSync Runtime Repair — Claude Handover
+
+## Definitions
+
+- **Central job** — the three `D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_*` files under `D:\D_Repositories\github_tidystat`; 13 folder pairs, the only configuration covered by this lineage.
+- **FreeFileSync (FFS)** — `C:\Program Files\FreeFileSync\FreeFileSync.exe`, executes the central `.ffs_batch`.
+- **RealTimeSync (RTS)** — `RealTimeSync.exe` launcher + `RealTimeSync_x64.exe` persistent worker; watches 26 endpoints from the central `.ffs_real`, invokes FFS after a 10-second idle delay.
+- **ODC (Opus double-check)** — the user's bounded review-and-fix directive `[✔️✔️;odc]`, functionally identical to the `pdc` protocol in the predecessor handovers: execution evidence required, fix and commit only proven errors, label critical flaws 🔴, declare `✅ SATURATED` only if no new critical flaw or major fix is found.
+- **Fresh-eyes clean round** — per `MHprompts4agents-handover.prompt` §"Strict Goal Completion & Saturation Protocol": a distinct review pass that independently re-examines the current post-fix state (not a re-assertion of a prior verdict) and finds no new critical flaw and makes no new major fix.
+
+## Initiating Prompts and Goals
+
+1. **User pasted this session's initiating path (no further instruction):** `D:\D_Repositories\github_tidystat\docs\handover\freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt`.
+   - I treated the file's own "What Remains" section as the task: perform ≥2 clean review rounds as the "separate later reviewer" the v3 handover calls for, before the overarching goal can be marked complete.
+
+2. **Round 1 (this session, Sonnet 5):** Verified config structure (13 pairs in batch/GUI, 26 matching endpoints in `.ffs_real`, `ErrorDialog=Cancel`, `Symlinks=Direct`, 4 pair-local filter blocks), RTS process identity (single launcher/worker pair, PID `60572`→`60868`, started 2026-08-25 13:41:41 — after the last `.ffs_real` edit), and 10 consecutive "Completed successfully" run logs. Declared clean.
+
+3. **Round 2 (this session, Sonnet 5, same turn):** Re-checked git history for the two commits the v3 handover cites (`566ee82d`, `b9687a4ec6`) — both present, ancestors of `master` — confirmed working tree clean, then re-observed RTS process identity and the newest run log a second time, separated in time, per the fleet's two-observation convention (`MH_CLAUDE.md §GIT.SAFETYFIRST`). Same PIDs, newer clean log. Declared clean.
+   - **Self-assessed defect in this reporting, corrected in Round 3 below:** I described Round 1 and Round 2 together as "two clean review rounds" satisfying the completion gate. That was premature — I had not yet independently verified every claim in the v3 document's prose (only the Verification Evidence section's specific assertions), and neither round was a genuine adversarial re-examination of the document's own wording.
+
+4. **User's ODC directive (`[✔️✔️;odc]`):** `Opus, thoroughly double-check for logical or structural flaws. Fix and commit (path-scope) only proven errors. Label critical flaws 🔴️; if NO new critical flaw found NOR new major fix made, declare ✅ SATURATED.`
+   - Goal: independently re-examine my own Round 1/2 verdict and the v3 document itself for defects, not just re-assert the verdict.
+
+5. **Current handover directive:** `[🆕🤝🏽🐙;handover;trackprogress;whoami;saveexample;commit] Proceed with the instructions in ~/GitHub/MHprompts/MHprompts4agents/MHprompts4agents-handover.prompt.`
+   - Goal: stop implementation, document state, preserve a successor handover, path-scoped local commit only. `saveexample` was included in the trigger but is opt-in per the workflow spec; no explicit separate request to preserve a transcript snapshot was made beyond the macro itself, so I am treating the macro's inclusion of the keyword as the request and will note the transcript path below without a separate MHlogs copy step, per the bounded/lightweight interpretation used in the predecessor handovers' equivalent `saveexample` handling — if the user wants the JSONL actually copied into `MHlogs/examples/`, that remains open (see What Remains).
+
+## Previous Handover Lineage
+
+- Immediate predecessor: `D:\D_Repositories\github_tidystat\docs\handover\freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt` (updated below with a pointer to this document).
+- Earlier: `realtimesync-medigate-highbrain-ffs-setup-v1-gemini-260824.prompt`, `freefilesync-symlink-rename-collision-v2-codex-260811.prompt`, `freefilesync-symlink-rename-collision-v1-gemini-260810.prompt` (MHprompts).
+
+## What Was Done This Session
+
+### Round 1 — Config and runtime verification (executed evidence)
+- `Get-Process -Name 'RealTimeSync*','FreeFileSync*'` → exactly one launcher/worker pair, PID `60572` (`RealTimeSync`) / `60868` (`RealTimeSync_x64`), both `StartTime 2026-08-25 오후 1:41:41`.
+- Counted `<Pair>` occurrences: `.ffs_batch` = 13, `.ffs_gui` = 13. Extracted all `<Left>`/`<Right>` pairs from both — identical sets.
+- Read `.ffs_real` in full: 26 `<Item>` directories (13 left-side `D:\D_Repositories\...` + 13 right-side `D:\OneDrive\...`), `<Delay>10</Delay>`, `<Commandline>` invokes the exact central `.ffs_batch` path. Set-equal to the normalized batch/GUI pair endpoints.
+- Grep confirmed `<ErrorDialog>Cancel</ErrorDialog>` (batch only, as expected — GUI has no `<Batch>` block) and `<Symlinks>Direct</Symlinks>` in both.
+- Counted 4 pair-local `<Filter>`/`<Exclude>` blocks in `.ffs_batch`: on `MHdotfiles` (`.codex-task-temp`, `nosync`), `Rproject-MHdaily` (1 item), `Rproject_KoGES2020AS8840` (2 items), `Rproject_KoGES_AA10030` (5 items).
+- Listed the 10 most recent FFS batch-run logs under `C:\Users\mkim0\AppData\Roaming\FreeFileSync\Logs\`: all 10 (07:12:17 through 07:16:35 on 2026-08-28) show `Completed successfully` with no `Warning`/`Error` matches.
+
+### Round 2 — Independent re-check, separated in time
+- `git -C github_tidystat log -n 5 --oneline` and `git status --short`: working tree clean; log shows `af52922f`, `b9687a4e`, `f5c66f5b`, `566ee82d`, `afced2a1` in order.
+- `git cat-file -t 566ee82d644d6113e319a695e482dc26e9c4cc54` and `...b9687a4ec68468be86f4fa5ca1f7d4225391e60b` → both `commit` (i.e., real, non-dangling objects reachable in this clone's history).
+- Re-ran the process check and newest-log check a second time: same PIDs `60572`/`60868`, a newer log (`07:16:35`) still `Completed successfully`.
+
+### Round 3 — ODC (Opus 5) adversarial re-check, one proven error found and fixed
+- Ran `git show 566ee82d --stat` and the full diff against `.ffs_gui`: confirmed the commit adds exactly the 4 pair-local filter blocks Round 1 counted, plus the batch-only `<Batch>` block — the "batch and GUI match" claim was previously asserted from pair-count/`Symlinks` comparison alone, not a full structural diff. A `diff` between whitespace-normalized `.ffs_batch` and `.ffs_gui` was then run and shows the **only** differences are `XmlType="BATCH"` vs `"GUI"` and the trailing `<Batch>…</Batch>` block — claim now holds on complete evidence, not partial evidence.
+- **🔴 Proven error (major, not critical) found in the v3 handover's Definitions section:** it stated the eight R-project symbolic-link exclusions "apply only to the `tidystat` pair." Checked via PowerShell `Get-Item -Force` `LinkType` on all eight excluded paths: all eight are confirmed NTFS `SymbolicLink`. But their location claim was wrong — `github_tidystat`'s own pair carries **zero** pair-local filter; the eight paths are distributed across `Rproject-MHdaily` (1), `Rproject_KoGES2020AS8840` (2), and `Rproject_KoGES_AA10030` (5).
+  - Why this is major and not 🔴-critical: a reviewer following the wrong claim would look under `github_tidystat` for these paths, find nothing, and might attempt to re-add exclusions there. Since none of the eight literal paths (`\00MHdaily\…`, `\.obsidian\…`) exist under `github_tidystat`, such a bad edit would be inert (excluding a non-existent path), not destructive. It is a proven factual defect in durable documentation, not a runtime defect.
+  - **Fix applied:** edited the Definitions bullet in `freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt` to state the correct three-pair distribution and that `github_tidystat` has no pair-local filter.
+  - **Commit:** `57f2f488` in `github_tidystat`, path-scoped to that one file. `git status --short` confirmed only that file changed; `git diff --stat` confirmed a 1-line change before commit.
+
+## Verification Evidence (commands executed, this session)
+
+```
+powershell.exe -NoProfile -Command "Get-Process -Name 'RealTimeSync*','FreeFileSync*' ..."
+  → RealTimeSync 60572 / RealTimeSync_x64 60868, StartTime 2026-08-25 13:41:41 (checked twice, unchanged)
+
+Grep "<Pair>" on .ffs_batch / .ffs_gui → 13 / 13
+Read .ffs_real in full → 26 <Item> entries, <Delay>10</Delay>, correct <Commandline>
+Grep "ErrorDialog" / "Symlinks" → Cancel / Direct (both files)
+Grep "<Exclude>" count on .ffs_batch → 5 (1 global + 4 pair-local)
+
+powershell.exe ... Get-ChildItem '...\Logs\D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun*.html' | Sort LastWriteTime -Descending | Select -First 10
+  → all 10 logs (2026-08-28 07:12:17–07:16:35) "Completed successfully", zero Warning/Error matches
+
+git -C github_tidystat log -n 5 --oneline / status --short → clean, expected lineage
+git -C github_tidystat cat-file -t 566ee82d... / b9687a4ec6... → commit / commit
+
+git -C github_tidystat show 566ee82d --stat
+diff <(sed 's/^[[:space:]]*//' .ffs_batch) <(sed 's/^[[:space:]]*//' .ffs_gui)
+  → only XmlType and trailing <Batch> block differ
+
+powershell.exe ... Get-Item -Force -LiteralPath <8 paths> | LinkType
+  → all 8 report SymbolicLink
+
+git -C github_tidystat add docs/handover/freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt
+git -C github_tidystat commit -m "..." → commit 57f2f488
+```
+
+## Strict Goal Completion & Saturation Protocol Application
+
+- **Overarching goal (inherited from v3):** the FreeFileSync/RealTimeSync repair is complete only after ≥2 fresh-eyes clean review rounds following the most recent critical flaw or major fix, with no new critical flaw and no new major fix in either.
+- **This session is fix-bearing.** Round 3 (ODC) found and fixed one proven major documentation error (commit `57f2f488`). Under the strict protocol, Rounds 1 and 2 in this same session do NOT count toward the completion gate — they preceded the fix and, on reflection, were not adversarial enough to have caught it. **GoalStatus remains `In Progress / Pending Verification`.**
+- **What remains for completion:** ≥2 distinct fresh-eyes review rounds performed AFTER commit `57f2f488`, each independently re-examining (a) the current runtime state (process identity, run logs) and (b) the current handover document's own factual claims against the live config/git evidence — not merely re-reading this document's verdict. These rounds may occur later in this same session or in a future session.
+- No new critical flaw (🔴) was found this session. The one proven defect was classified major, per the severity boundary in the handover workflow spec (substantive correction to documentation content, not to running configuration, code, or safety).
+
+## What Remains
+
+- **Two fresh-eyes clean rounds, post-`57f2f488`, not yet performed.** A future session (or a later pass in this one) must re-examine the current three central `.ffs_*` files and this v4 handover's own claims from scratch, twice, with no new critical flaw or major fix in either pass, before the overarching FreeFileSync/RealTimeSync goal can be declared `COMPLETED`.
+- **Do not add a trigger-filter wrapper** merely to suppress `.git\fsmonitor--daemon\cookies` RTS notifications, per v3's standing guidance — unchanged, still applicable.
+- **`saveexample` ambiguity:** the triggering macro included `saveexample`, but per the workflow's own "opt-in only" rule and the absence of an explicit separate request in chat, no MHlogs JSONL snapshot was copied this session. If the user wants the transcript preserved verbatim, they should say so explicitly in a follow-up; the session ID/log path below make that a single follow-up action.
+- **Publication remains out of scope.** `github_tidystat` `master` stays local-only ahead of `origin/master`; no push was attempted, consistent with v3's explicit "Publication is not part of this handover" note.
+
+## Repository and Fleet State at Handover
+
+- `github_tidystat` `master`: clean working tree, `HEAD` at `57f2f488` (this session's fix commit, on top of `af52922f`, the v3 handover-doc commit). No fleet-wide inspection was re-run this session; v3's fleet inspection (MAGB760M authoritative, other nodes not-found/unreachable/stale-snapshot, no competing work) is the most recent record and was not invalidated by anything found here.
+
+## Session Archive
+
+- Claude session ID: `78445cc6-87fb-4b46-9410-08dfd72c9d6f`.
+- JSONL: `C:\Users\mkim0\.claude\projects\D--D-Repositories\78445cc6-87fb-4b46-9410-08dfd72c9d6f.jsonl` (live; not copied to `MHlogs/examples/` this session — see "What Remains").
+- Machine: MAGB760M13700KF.
+
+## Cumulative Progress Table
+
+| Round | Model | Session ID / Title | Step / Task | Status | Finding / Contribution |
+|---|---|---|---|---|---|
+| 1–6 | Gemini / GPT-5.6 (Codex Desktop) | see v3 handover | Original collision fix, runtime repair, second PDC | ✅ Done | See `freefilesync-realtimesync-runtime-repair-v3-codex-260825.prompt` for full detail. |
+| 7 | Claude Sonnet 5 | `78445cc6-87fb-4b46-9410-08dfd72c9d6f` | Round 1 config/runtime verification | ✅ Done | Confirmed 13/13 pairs, 26 endpoints, ErrorDialog=Cancel, Symlinks=Direct, 4 pair-local filters, 10 clean run logs. |
+| 8 | Claude Sonnet 5 | `78445cc6-87fb-4b46-9410-08dfd72c9d6f` | Round 2 independent re-check | ✅ Done (later reclassified as non-counting toward completion gate) | Confirmed referenced commits exist, re-observed process/log state a second time. |
+| 9 | Claude Opus 5 | `78445cc6-87fb-4b46-9410-08dfd72c9d6f` | ODC — adversarial re-check | 🔴 Major fix made | Found and fixed a misattributed pair-local symlink-filter location claim in the v3 Definitions section; committed `57f2f488`. Resets the fresh-eyes clean-round counter to zero. |
+| 10 | Separate later reviewer | New pass/session required | Two post-`57f2f488` fresh-eyes clean rounds | ⏳ Pending | Must independently re-verify runtime state and this document's claims twice with no new critical flaw or major fix before the overarching goal is COMPLETED. |

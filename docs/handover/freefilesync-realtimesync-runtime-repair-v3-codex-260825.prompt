@@ -24,6 +24,9 @@ Changes: Preserves the execution-proven FreeFileSync repair, corrected RealTimeS
 
 # FreeFileSync and RealTimeSync Runtime Repair — Codex Handover
 
+> [!NOTE]
+> **Superseded / Continued by:** [freefilesync-realtimesync-runtime-repair-v4-claude-260828.prompt](file:///D:/D_Repositories/github_tidystat/docs/handover/freefilesync-realtimesync-runtime-repair-v4-claude-260828.prompt) — performed the "separate later reviewer" verification this document calls for, found and fixed one proven documentation error (the eight-symlink pair-local filter location claim below was wrong), and reports the overarching goal still `In Progress / Pending Verification` pending two post-fix fresh-eyes rounds.
+
 ## Definitions
 
 - **Central job** — the three `D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_*` files under `D:\D_Repositories\github_tidystat`; it contains 13 folder pairs and is the only configuration covered by this handover.
