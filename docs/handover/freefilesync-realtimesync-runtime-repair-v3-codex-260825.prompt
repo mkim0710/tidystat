@@ -30,7 +30,7 @@ Changes: Preserves the execution-proven FreeFileSync repair, corrected RealTimeS
 - **FreeFileSync (FFS)** — `C:\Program Files\FreeFileSync\FreeFileSync.exe`, which executes the central `.ffs_batch` synchronization job.
 - **RealTimeSync (RTS)** — the launcher `RealTimeSync.exe` and persistent worker `RealTimeSync_x64.exe`; they watch all 26 endpoints from the central `.ffs_real` file and invoke FFS after 10 seconds of inactivity.
 - **Professional double-check (PDC)** — the user's bounded review-and-fix directive requiring execution evidence, correction of only proven logical or structural errors, and a path-scoped commit when a fix is made.
-- **Pair-local filter** — an exclusion placed only on the affected left/right folder pair, rather than on all 13 pairs; for example, the eight R-project symbolic-link exclusions apply only to the `tidystat` pair.
+- **Pair-local filter** — an exclusion placed only on the affected left/right folder pair, rather than on all 13 pairs; for example, the eight R-project symbolic-link exclusions are distributed across exactly three pairs — one on `Rproject-MHdaily`, two on `Rproject_KoGES2020AS8840`, and five on `Rproject_KoGES_AA10030` — while the `github_tidystat` pair carries no pair-local filter at all.
 - **Goal saturation** — completion under the handover workflow's strict clean-round rule. Because this session proved critical flaws and made major fixes, the overarching goal remains `In Progress / Pending Verification` until a separate later session completes at least two clean review rounds.
 
 ## Initiating Prompts and Goals
