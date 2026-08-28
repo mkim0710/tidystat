@@ -24,6 +24,9 @@ Changes: Performed two independent fresh-eyes review rounds of the v3 runtime cl
 
 # FreeFileSync and RealTimeSync Runtime Repair — Claude Handover
 
+> [!NOTE]
+> **Superseded / Continued by:** [freefilesync-realtimesync-runtime-repair-v5-gemini-260828.prompt](file:///D:/D_Repositories/github_tidystat/docs/handover/freefilesync-realtimesync-runtime-repair-v5-gemini-260828.prompt) — completed the two post-`57f2f488` fresh-eyes clean review rounds (Rounds 10 & 11) with executed evidence; overarching FreeFileSync/RealTimeSync repair goal is declared `COMPLETED / ✅ SATURATED`.
+
 ## Definitions
 
 - **Central job** — the three `D_Repositories_KNHIS_HEALS_KoGES_tidystat_Rmd-BatchRun.ffs_*` files under `D:\D_Repositories\github_tidystat`; 13 folder pairs, the only configuration covered by this lineage.
