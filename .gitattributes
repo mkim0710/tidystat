@@ -76,16 +76,21 @@
 # Executable files ----
 *.[Ee][Xx][Ee] binary
 # PDF files ----
-*.[Pp][Dd][Ff] binary
+*.[Pp][Dd][Ff] -text diff=pdf
 # Word documents ----
 *.[Dd][Oo][Cc] binary
-*.[Dd][Oo][Cc][Xx] binary
+*.[Dd][Oo][Cc][Xx] -text diff=docx
+*.[Dd][Oo][Cc][Mm] -text diff=docx
 # PowerPoint files ----
 *.[Pp][Pp][Tt] binary
-*.[Pp][Pp][Tt][Xx] binary
+*.[Pp][Pp][Tt][Xx] -text diff=pptx
+*.[Pp][Pp][Tt][Mm] -text diff=pptx
 # Excel files ----
 *.[Xx][Ll][Ss] binary
-*.[Xx][Ll][Ss][Xx] binary
+*.[Xx][Ll][Ss][Xx] -text diff=xlsx
+*.[Xx][Ll][Ss][Mm] -text diff=xlsx
+# VS Code Extensions ----
+*.vsix -text diff=vsix
 # Compressed files ----
 *.7[Zz] binary
 *.[Bb][Zz]2 binary
